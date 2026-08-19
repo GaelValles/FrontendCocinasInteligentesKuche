@@ -161,9 +161,9 @@ export default function CrearCitaModal({ isOpen, onClose, onCitaCreada }: CrearC
     setIsLoading(true);
 
     try {
-      // Validar que Turnstile esté disponible
+      // Validar que Google reCAPTCHA esté disponible
       if (!isTurnstileAvailable()) {
-        setError("Cloudflare Turnstile no está disponible. Por favor, recarga la página.");
+        setError("Google reCAPTCHA no está disponible. Por favor, recarga la página.");
         setIsLoading(false);
         return;
       }
@@ -195,10 +195,10 @@ export default function CrearCitaModal({ isOpen, onClose, onCitaCreada }: CrearC
         return;
       }
 
-      // Obtener token de Turnstile
+      // Obtener token de Google reCAPTCHA
       const captchaToken = obtenerTokenTurnstile("turnstile-container");
       if (!captchaToken) {
-        setError("Por favor, completa la verificación de Turnstile.");
+        setError("Por favor, completa la verificación de Google reCAPTCHA.");
         setIsLoading(false);
         return;
       }
@@ -230,7 +230,7 @@ export default function CrearCitaModal({ isOpen, onClose, onCitaCreada }: CrearC
           informacionAdicional: "",
         });
         
-        // Resetear Turnstile
+        // Resetear Google reCAPTCHA
         resetTurnstile("turnstile-container");
         
         // Cerrar modal y notificar
@@ -440,7 +440,7 @@ export default function CrearCitaModal({ isOpen, onClose, onCitaCreada }: CrearC
                 </div>
               </div>
 
-              {/* Cloudflare Turnstile */}
+              {/* Google reCAPTCHA */}
               <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
                 <h3 className="mb-4 text-sm font-semibold text-primary">
                   Verificación de Seguridad
